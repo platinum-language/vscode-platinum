@@ -4,6 +4,7 @@
   "description": "Syntax highlighting, editor configuration, and snippets for the Platinum language.",
   "version": "0.1.0",
   "publisher": "platinum-language",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/platinum-language/vscode-platinum.git"

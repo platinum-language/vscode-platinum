@@ -31,3 +31,5 @@ Extension Development Host launch.
 
 For packaging and future LSP integration, see
 [the editor-extension guide](https://github.com/platinum-language/platinum-llvm-py/blob/main/docs/editor-extension.md).
+
+This extension is licensed under the MIT License. See [LICENSE](./LICENSE).
