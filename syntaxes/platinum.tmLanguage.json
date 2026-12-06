@@ -1,0 +1,186 @@
+{
+  "scopeName": "source.platinum",
+  "fileTypes": [
+    "pl"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#characters"
+    },
+    {
+      "include": "#labels"
+    },
+    {
+      "include": "#attributes"
+    },
+    {
+      "include": "#macros"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#self"
+    },
+    {
+      "include": "#function-calls"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#identifiers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.platinum",
+          "begin": "#\\*",
+          "end": "\\*#"
+        },
+        {
+          "name": "comment.line.number-sign.platinum",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.platinum",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.platinum",
+          "match": "\\\\(?:[\\\\\"'nrt0]|x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f]+\\})"
+        }
+      ]
+    },
+    "characters": {
+      "name": "constant.character.platinum",
+      "match": "'(?:[^'\\\\\\r\\n]|\\\\(?:[\\\\\"'nrt0]|x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f]+\\}))'"
+    },
+    "labels": {
+      "name": "entity.name.label.platinum",
+      "match": "'(?:\\p{L}|_)(?:\\p{L}|\\p{N}|_)*"
+    },
+    "attributes": {
+      "name": "entity.name.attribute.platinum",
+      "match": "@(?:\\p{L}|_)(?:\\p{L}|\\p{N}|_)*(?:::(?:\\p{L}|_)(?:\\p{L}|\\p{N}|_)*)*"
+    },
+    "macros": {
+      "name": "meta.function-call.macro.platinum",
+      "match": "(\\$)((?:\\p{L}|_)(?:\\p{L}|\\p{N}|_)*(?:::(?:\\p{L}|_)(?:\\p{L}|\\p{N}|_)*)*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.macro.platinum"
+        },
+        "2": {
+          "name": "entity.name.function.macro.platinum"
+        }
+      }
+    },
+    "numbers": {
+      "name": "constant.numeric.platinum",
+      "match": "(?<![\\p{L}\\p{N}_])(?:0[xX][0-9A-Fa-f](?:_?[0-9A-Fa-f])*|0[bB][01](?:_?[01])*|0[oO][0-7](?:_?[0-7])*|(?:[0-9](?:_?[0-9])*(?:\\.[0-9](?:_?[0-9])*|\\.?)?|\\.[0-9](?:_?[0-9])*)(?:[eE][+-]?[0-9](?:_?[0-9])*)?)(?:[iIuU](?:[0-9]+|[sS][iI][zZ][eE])|[fF][0-9]+)?(?![\\p{L}\\p{N}_])"
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "meta.function.platinum",
+          "match": "\\b(func|macro)\\s+((?:\\p{L}|_)(?:\\p{L}|\\p{N}|_)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.platinum"
+            },
+            "2": {
+              "name": "entity.name.function.platinum"
+            }
+          }
+        },
+        {
+          "name": "meta.type.declaration.platinum",
+          "match": "\\b(class|struct|enum|interface|type)\\s+((?:\\p{L}|_)(?:\\p{L}|\\p{N}|_)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.platinum"
+            },
+            "2": {
+              "name": "entity.name.type.platinum"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.platinum",
+          "match": "\\b(?:if|else|while|for|loop|do|return|break|continue)\\b"
+        },
+        {
+          "name": "storage.type.platinum",
+          "match": "\\b(?:func|class|enum|interface|struct|type|macro)\\b"
+        },
+        {
+          "name": "storage.modifier.platinum",
+          "match": "\\b(?:let|const|mut|pub|priv|prot|public|private|protected)\\b"
+        },
+        {
+          "name": "keyword.other.platinum",
+          "match": "\\b(?:import|from|as)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "name": "constant.language.platinum",
+      "match": "\\b(?:true|false|null)\\b"
+    },
+    "types": {
+      "name": "support.type.primitive.platinum",
+      "match": "\\b(?:i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|f8|f16|f32|f64|bool|char|void)\\b"
+    },
+    "self": {
+      "name": "variable.language.platinum",
+      "match": "\\bself\\b"
+    },
+    "function-calls": {
+      "name": "entity.name.function.call.platinum",
+      "match": "\\b(?:\\p{L}|_)(?:\\p{L}|\\p{N}|_)*(?=\\s*\\()"
+    },
+    "operators": {
+      "name": "keyword.operator.platinum",
+      "match": "(?:>>>=|>>>|<<=|>>=|<<|>>|==|!=|<=|>=|&&|\\|\\||\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|->|::|[+*/%&|^~!<>=?:])"
+    },
+    "punctuation": {
+      "name": "punctuation.separator.platinum",
+      "match": "[.,;(){}\\[\\]]"
+    },
+    "identifiers": {
+      "name": "variable.other.platinum",
+      "match": "(?:\\p{L}|_)(?:\\p{L}|\\p{N}|_)*"
+    }
+  }
+}

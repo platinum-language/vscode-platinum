@@ -1,0 +1,46 @@
+{
+  "name": "platinum-language-support",
+  "displayName": "Platinum Language Support",
+  "description": "Syntax highlighting, editor configuration, and snippets for the Platinum language.",
+  "version": "0.1.0",
+  "publisher": "platinum-language",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/platinum-language/vscode-platinum.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "platinum",
+        "aliases": [
+          "Platinum",
+          "platinum"
+        ],
+        "extensions": [
+          ".pl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "platinum",
+        "scopeName": "source.platinum",
+        "path": "./syntaxes/platinum.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "platinum",
+        "path": "./snippets/platinum.json"
+      }
+    ]
+  }
+}

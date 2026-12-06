@@ -1,0 +1,179 @@
+{
+  "Main function": {
+    "prefix": "main",
+    "body": [
+      "func main -> i32 {",
+      "\t$0",
+      "\treturn 0;",
+      "}"
+    ],
+    "description": "Platinum executable entry point"
+  },
+  "Function": {
+    "prefix": "func",
+    "body": [
+      "func ${1:name}(${2:parameters}) -> ${3:i32} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Function declaration"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Class declaration"
+  },
+  "Generic class": {
+    "prefix": "class-gen",
+    "body": [
+      "pub class ${1:Name}<${2:T}> {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Public generic class declaration"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "\t${2:field}: ${3:i32},",
+      "\t$0",
+      "}"
+    ],
+    "description": "Struct with a field"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Name} {",
+      "\t${2:First},",
+      "\t${3:Second},",
+      "\t$0",
+      "}"
+    ],
+    "description": "Enum declaration"
+  },
+  "Interface": {
+    "prefix": "interface",
+    "body": [
+      "interface ${1:Name} {",
+      "\tfunc ${2:method}() -> ${3:void};",
+      "\t$0",
+      "}"
+    ],
+    "description": "Interface declaration"
+  },
+  "If statement": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "If and else": {
+    "prefix": "if-else",
+    "body": [
+      "if ${1:condition} {",
+      "\t$2",
+      "} else {",
+      "\t$0",
+      "}"
+    ],
+    "description": "If/else statement"
+  },
+  "While loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "Labeled while loop": {
+    "prefix": "while-label",
+    "body": [
+      "'${1:outer} while ${2:condition} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Labeled while loop"
+  },
+  "For loop": {
+    "prefix": "for",
+    "body": [
+      "for (mut ${1:i}: i32 = 0; ${1:i} < ${2:count}; ${1:i} = ${1:i} + 1) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "C-style for loop"
+  },
+  "Infinite loop": {
+    "prefix": "loop",
+    "body": [
+      "loop {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Infinite loop"
+  },
+  "Break with label": {
+    "prefix": "break",
+    "body": [
+      "break '${1:outer};"
+    ],
+    "description": "Break from a labeled loop"
+  },
+  "Macro declaration": {
+    "prefix": "macro",
+    "body": [
+      "macro ${1:name}(\\$${2:value}:expr) {",
+      "\t\\$print(\\$$2);",
+      "\t$0",
+      "}"
+    ],
+    "description": "Macro with one expression parameter"
+  },
+  "Macro invocation": {
+    "prefix": "callmacro",
+    "body": [
+      "\\$${1:macro}(${2:arguments});$0"
+    ],
+    "description": "Invoke a Platinum macro"
+  },
+  "Attribute": {
+    "prefix": "attr",
+    "body": [
+      "@${1:attribute}(${2:arguments})",
+      "$0"
+    ],
+    "description": "Declaration attribute"
+  },
+  "Debug print": {
+    "prefix": "print",
+    "body": [
+      "\\$print(${1:value});$0"
+    ],
+    "description": "Print a value using the built-in debug macro"
+  },
+  "Immutable variable": {
+    "prefix": "let",
+    "body": [
+      "let ${1:name}: ${2:i32} = ${3:value};$0"
+    ],
+    "description": "Immutable variable declaration"
+  },
+  "Mutable variable": {
+    "prefix": "mut",
+    "body": [
+      "mut ${1:name}: ${2:i32} = ${3:value};$0"
+    ],
+    "description": "Mutable variable declaration"
+  }
+}
